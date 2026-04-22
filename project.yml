@@ -28,3 +28,18 @@ targets:
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - target: ShareProbe
+
+  ShareProbe:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Sources/ShareProbe
+        excludes:
+          - Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.prescient.memoplay.shareprobe
+        INFOPLIST_FILE: Sources/ShareProbe/Info.plist
+        TARGETED_DEVICE_FAMILY: "1,2"
