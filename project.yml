@@ -20,6 +20,11 @@ targets:
     platform: iOS
     sources:
       - App
+    entitlements:
+      path: App/memoPlay.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.dev.prescient.memoplay.diag
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.prescient.memoplay
@@ -27,4 +32,31 @@ targets:
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - target: ShareExtension
+
+  ShareExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - ShareExtension
+    entitlements:
+      path: ShareExtension/ShareExtension.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.dev.prescient.memoplay.diag
+    info:
+      path: ShareExtension/Info.plist
+      properties:
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule: 'SUBQUERY(extensionItems, $item, SUBQUERY($item.attachments, $att, ANY $att.registeredTypeIdentifiers UTI-CONFORMS-TO "public.audio").@count >= 1).@count == 1'
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.prescient.memoplay.ShareExtension
         TARGETED_DEVICE_FAMILY: "1,2"
