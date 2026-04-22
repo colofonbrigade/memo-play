@@ -1,0 +1,31 @@
+# xcodegen regenerates this from project.yml
+*.xcodeproj/
+*.xcworkspace/
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Packages/
+Package.pins
+Package.resolved
+
+# macOS
+.DS_Store
+
+# Claude Code per-user settings (keep shared .claude/settings.json if added later)
+.claude/settings.local.json
+
+# CocoaPods (unused, but future-proof)
+Pods/
+
+# Fastlane (unused, but future-proof)
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
